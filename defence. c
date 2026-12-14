@@ -1,0 +1,117 @@
+
+#include <stdio.h>
+#include <string.h>
+
+#define PASSWORD "1234"
+
+void displayMenu() {
+    printf("\n====================================\n");
+    printf("       DEFENSE SECURITY SYSTEM\n");
+    printf("====================================\n");
+    printf("1. Verify Soldier ID\n");
+    printf("2. Check Security Status\n");
+    printf("3. Generate Security Alert\n");
+    printf("4. Display System Information\n");
+    printf("5. Exit\n");
+    printf("------------------------------------\n");
+    printf("Enter your choice: ");
+}
+
+int main() {
+    int choice;
+    int soldierID;
+    int attempts = 0;
+    char password[20];
+
+    printf("====================================\n");
+    printf("     DEFENSE SECURITY SYSTEM\n");
+    printf("====================================\n");
+
+    // Admin Login
+    while (attempts < 3) {
+        printf("\nEnter Admin Password: ");
+        scanf("%19s", password);
+
+        if (strcmp(password, PASSWORD) == 0) {
+            printf("\nLogin Successful!\n");
+            break;
+        } else {
+            printf("Incorrect Password!\n");
+            attempts++;
+        }
+    }
+
+    if (attempts == 3) {
+        printf("\nAccess Denied. System Locked.\n");
+        return 0;
+    }
+
+    // Main Menu
+    do {
+        displayMenu();
+        scanf("%d", &choice);
+
+        switch (choice) {
+
+            case 1:
+                printf("\nEnter Soldier ID: ");
+                scanf("%d", &soldierID);
+
+                if (soldierID >= 1000 && soldierID <= 9999) {
+                    printf("Soldier ID Format Valid.\n");
+                } else {
+                    printf("Invalid Soldier ID Format.\n");
+                }
+                break;
+
+            case 2:
+                printf("\n----- SECURITY STATUS -----\n");
+                printf("System Status: ACTIVE\n");
+                printf("Monitoring: SIMULATED\n");
+                printf("Access Control: ENABLED\n");
+                printf("Security Level: NORMAL\n");
+                break;
+
+            case 3:
+                printf("\n----- SECURITY ALERT -----\n");
+                printf("1. Unauthorized Access Alert\n");
+                printf("2. System Warning Alert\n");
+                printf("3. Cancel\n");
+                printf("Select alert type: ");
+
+                int alert;
+                scanf("%d", &alert);
+
+                if (alert == 1) {
+                    printf("ALERT: Unauthorized access reported!\n");
+                } else if (alert == 2) {
+                    printf("WARNING: Security system requires attention!\n");
+                } else if (alert == 3) {
+                    printf("Alert Cancelled.\n");
+                } else {
+                    printf("Invalid Alert Choice.\n");
+                }
+                break;
+
+            case 4:
+                printf("\n----- SYSTEM INFORMATION -----\n");
+                printf("Project: Defense Security System\n");
+                printf("Language: C Programming\n");
+                printf("Version: 1.0\n");
+                printf("Purpose: Security Monitoring Simulation\n");
+                printf("Developer: Student Project\n");
+                break;
+
+            case 5:
+                printf("\nExiting Defense Security System...\n");
+                printf("Thank You!\n");
+                break;
+
+            default:
+                printf("\nInvalid Choice! Try Again.\n");
+        }
+
+    } while (choice != 5);
+
+    return 0;
+}
